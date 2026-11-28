@@ -1,5 +1,6 @@
 from fastapi import HTTPException
 
+from . import trial
 from .enums import PlanStatus
 from .inventory import lock_tower
 from .layout import inspect
@@ -91,6 +92,7 @@ def approve(db, code):
         first = assessment["conflicts"][0]
         left_slot, right_slot = first["slots"]
         raise HTTPException(409, f"{left_slot} 与 {right_slot} 为同组相邻挂位，需改布置。")
+    trial.gate(db, existing)
     db.execute("UPDATE rack_plans SET status='approved' WHERE code=%s", (code,))
     return plan(db, code)
 

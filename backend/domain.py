@@ -4,12 +4,12 @@ from infra.auth import access
 from infra.db import tx
 from infra.queue import enqueue
 
-from clocktower import handover, inventory, resonance
+from clocktower import handover, inventory, resonance, trial
 from clocktower.demo import seed
 from clocktower.schemas import ArrangementInput, InstallInput, NewPlan, SweepInput
 
 router = APIRouter()
-JOBS = {"estimate-tower-resonance": resonance.job}
+JOBS = {"estimate-tower-resonance": resonance.job, trial.KIND: trial.job}
 read = Depends(access())
 write = Depends(access("operator", "admin"))
 authorize = Depends(access("admin"))
@@ -81,6 +81,18 @@ def adjust_plan(code: str, values: ArrangementInput):
 def conflicts(code: str):
     with tx() as db:
         return handover.assess(db, code)
+
+
+@router.post("/plans/{code}/trials", status_code=202, dependencies=[write])
+def submit_trial(code: str):
+    with tx() as db:
+        return {"trial": trial.submit(db, handover.plan(db, code)), "matching": True, "blocked": None}
+
+
+@router.get("/plans/{code}/trials", dependencies=[read])
+def plan_trial(code: str):
+    with tx() as db:
+        return trial.latest(db, handover.plan(db, code))
 
 
 @router.post("/plans/{code}/approve", dependencies=[authorize])

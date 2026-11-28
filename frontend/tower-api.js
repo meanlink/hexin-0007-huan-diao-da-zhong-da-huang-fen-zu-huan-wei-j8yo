@@ -14,5 +14,7 @@ export const listPlans = tower => api(prefix(tower) + "/plans");
 export const createPlan = (tower, code) => api(prefix(tower) + "/plans", {method: "POST", body: {code}});
 export const saveMounts = (code, placements) => api(planRoute(code) + "/placements", {method: "PUT", body: {placements}});
 export const assess = code => api(planRoute(code) + "/assessment");
+export const submitTrial = code => api(planRoute(code) + "/trials", {method: "POST"});
+export const readTrial = code => api(planRoute(code) + "/trials");
 export const approve = code => api(planRoute(code) + "/approve", {method: "POST"});
 export const install = (code, note) => api(planRoute(code) + "/install", {method: "POST", body: {note}});

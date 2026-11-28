@@ -99,3 +99,8 @@
   .foundry-heading label { width: 100%; }
   .bench-form { grid-template-columns: 1fr; }
 }
+.trial-readings { list-style: none; padding: .5rem 0 0; margin: .3rem 0 0; border-top: 1px solid var(--line); }
+.trial-readings li { display: flex; flex-wrap: wrap; gap: .3rem .7rem; padding: .22rem 0; border-bottom: 1px solid var(--line); }
+.trial-readings li:last-child { border-bottom: 0 }
+.trial-readings li b { min-width: 2.4em; font-family: var(--readout) }
+.trial-readings li span { font: .84rem var(--readout); color: var(--muted) }
